@@ -125,6 +125,17 @@ tests/
 
 ## Citation
 
+```bibtex
+@misc{hussain2026civintel,
+  author    = {Hussain, Muzammal},
+  title     = {{Reading the Format, Not the Facts: Artefacts in LLM-Optimised Evidence Inflate Multilingual Fact-Checking Scores}},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24370943},
+  url       = {https://doi.org/10.5281/zenodo.24370943}
+}
+```
+
 Cite this software with [`CITATION.cff`](CITATION.cff) and the data with:
 Yirong Zeng, Xiao Ding, Yi Zhao, Xiangyu Li, Jie Zhang, Chao Yao, Ting Liu and Bing Qin. 2024.
 RU22Fact: Optimizing Evidence for Multilingual Explainable Fact-Checking on Russia-Ukraine Conflict.
