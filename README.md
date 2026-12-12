@@ -34,6 +34,8 @@ present (Ukrainian and Russian have no NEI claims); 95% bootstrap intervals over
 | format only, evidence, artefacts removed, first 300 characters | 0.357 | | 0.046 | 0.939 | 0.463 | 0.096 | |
 | claim+evidence, trained on English only | | | 0.641 | 0.236 | 0.927 | 0.503 | |
 
+![Macro-F1 by input](figures/artefacts_macro_f1.png)
+
 Fine-tuned multilingual encoders on claim and evidence (Kaggle T4 GPU, three seeds each; 256 tokens, 3 epochs,
 learning rate 2e-5, class-weighted loss, epoch chosen on validation macro-F1). Outputs: `results/ru22fact-neural/`.
 
