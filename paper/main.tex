@@ -151,7 +151,15 @@ Claim and evidence, trained on English only & & 0.641 & 0.236 & 0.927 & 0.503 \\
 full model over the majority class. The marks differ sharply by label. In Russian, 94.8\% of Supported but 11.7\% of
 Refuted evidence mentions the search engine. In English, 83.2\% of Supported and 12.7\% of Refuted evidence starts
 with \code{[1]}. In Ukrainian, the median evidence is 107 characters for Supported and 2,830 for Refuted claims.
-Figure~\ref{fig:lang} shows the result per language.
+Figure~\ref{fig:marks} compares the marks by label, and Figure~\ref{fig:lang} shows the result per language.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/fig_marks.pdf}
+  \caption{Share of Supported and Refuted evidence texts that carry each mark (test split). Verdict words: a
+  debunking word such as \emph{false} or \emph{fake} in the language of the evidence.}
+  \label{fig:marks}
+\end{figure}
 
 \begin{figure}[t]
   \centering
@@ -199,7 +207,15 @@ multilingual-E5 base & raw & 0.701 $\pm$ 0.008 & 0.652 & 0.999 & 0.999 & 0.709 \
 only one to two points above the character n-gram model (Table~\ref{tab:neural}). Artefact removal changes neither
 score by more than the seed spread, and both encoders stay at 0.997--1.000 on Ukrainian and Russian. Larger models
 therefore do not reduce the dependence on what kind of text the evidence is; they recognise it at least as well.
-English and Chinese, where Supported and Refuted evidence look more alike, stay at 0.63--0.71 for every model.
+English and Chinese, where Supported and Refuted evidence look more alike, stay at 0.63--0.71 for every model. Figure~\ref{fig:heat} collects the per-language scores of every input and model.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig_language_heatmap.pdf}
+  \caption{Test macro-F1 per language for each input and model (values of Tables~\ref{tab:main}
+  and~\ref{tab:neural}; neural models: mean of three seeds). *Scored over Supported and Refuted only.}
+  \label{fig:heat}
+\end{figure}
 
 \paragraph{Claims carry cues too.} The claim alone reaches 0.614, far above the majority class, as on FEVER
 \citep{schuster2019debiasing}. In Russian the claim alone reaches 0.950.
