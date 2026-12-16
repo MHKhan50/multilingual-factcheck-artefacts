@@ -86,13 +86,13 @@ We use the files at commit \code{c467abb} of the authors' repository and check t
 split has 1,741 English, 704 Ukrainian, 465 Russian and 305 Chinese claims; Ukrainian and Russian have no NEI claims.
 The reference explanation states the verdict and is never used as input.
 
-\paragraph{Models.} For each input (claim, evidence, claim and evidence) we fit a character 2--5-gram TF-IDF model with
+\paragraph{Models.} For each input (claim, evidence, claim and evidence) we fit (with scikit-learn~\citep{pedregosa2011sklearn}) a character 2--5-gram TF-IDF model with
 class-balanced logistic regression, choose $C \in \{0.3, 1, 3\}$ on validation macro-F1 and score the test split once.
 Character n-grams work for all four scripts without language-specific tools.
 
 \paragraph{Neural encoders.} To test whether the findings hold beyond lexical models, we fine-tune two multilingual
 encoders on claim--evidence pairs: XLM-R base \citep{conneau2020xlmr} and multilingual-E5 base
-\citep{wang2024me5}, a retrieval-tuned encoder of the same size. Inputs are claim--evidence pairs of at most 256 tokens, with the evidence truncated; training uses AdamW with learning rate $2\times10^{-5}$, batch size 32, 3 epochs, class-weighted cross-entropy
+\citep{wang2024me5}, a retrieval-tuned encoder of the same size. Inputs are claim--evidence pairs of at most 256 tokens, with the evidence truncated; training uses the Transformers library~\citep{wolf2020transformers} and AdamW~\citep{loshchilov2019adamw} with learning rate $2\times10^{-5}$, batch size 32, 3 epochs, class-weighted cross-entropy
 and mixed precision on one T4 GPU. The epoch with the best validation macro-F1 is scored on test. Each model is
 trained with three seeds on raw evidence and on artefact-removed evidence, and we report mean and standard deviation.
 
