@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Controls for the genre explanation (`controls.py`, `civintel ru22fact-controls`, `notebooks/kaggle_controls_cpu.ipynb`): length-only probe per language, length-matched Ukrainian and Russian test sets, and verdict-word deletion in all four languages for every evidence text.
+
 ## 0.5.0 (2026-11-19)
 
 - Verdict-word masking control (`mask_verdict_words`, `run_masked_control`, neural variant `cleaned_masked`, `notebooks/kaggle_masked.ipynb`): deleting the verdict words leaves the scores unchanged (character n-gram evidence 0.684, XLM-R 0.683 ± 0.004; Ukrainian 0.989 and 1.000). Results in `results/ru22fact-masked/` and `results/ru22fact-neural/xlmr-masked/`.

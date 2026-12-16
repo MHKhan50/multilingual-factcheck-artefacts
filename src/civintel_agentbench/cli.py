@@ -37,6 +37,13 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("--seed", type=int, default=0)
     verify.add_argument("--bootstrap", type=int, default=1000)
 
+    controls = subparsers.add_parser("ru22fact-controls", help="Length-only probe, length-matched test sets and "
+                                     "all-language verdict-word deletion (CPU).")
+    controls.add_argument("--data-dir", default="data/raw/ru22fact")
+    controls.add_argument("--output", default="reports/ru22fact-controls")
+    controls.add_argument("--seed", type=int, default=0)
+    controls.add_argument("--bootstrap", type=int, default=1000)
+
     neural = subparsers.add_parser("ru22fact-neural", help="Fine-tune XLM-R on raw and artefact-removed evidence (GPU).")
     neural.add_argument("--data-dir", default="data/raw/ru22fact")
     neural.add_argument("--output", default="reports/ru22fact-neural")
@@ -89,6 +96,19 @@ def main() -> None:
         result = run_neural(load(args.data_dir), args.output, seeds=[int(x) for x in args.seeds.split(",")],
                             variants=args.variants.split(","), model_name=args.model, max_len=args.max_len,
                             epochs=args.epochs, limit=args.limit)
+    elif args.command == "ru22fact-controls":
+        from .controls import controls_table, run_controls
+        from .ru22fact import load
+        from .utils import write_json
+
+        res = run_controls(load(args.data_dir), seed=args.seed, bootstrap=args.bootstrap)
+        out = Path(args.output)
+        write_json(out / "results.json", res)
+        (out / "results.md").write_text("# RU22Fact controls for the genre explanation\n\nTest split, macro-F1; "
+                                        "length-matched columns over Supported and Refuted, equal numbers per length "
+                                        "decile.\n\n" + controls_table(res) + "\n", encoding="utf-8")
+        result = {"output": str(out), "length_probe": res["length_probe"]["macro_f1"],
+                  "matched_sizes": res["length_matched_sizes"]}
     elif args.command == "ru22fact-verify":
         result = run_ru22fact(args.data_dir, args.output, args.seed, args.bootstrap)
     else:
