@@ -1,0 +1,321 @@
+{
+  "length_probe": {
+    "macro_f1": 0.38764197980428383,
+    "per_language": {
+      "en": {
+        "n": 1741,
+        "labels": [
+          "Supported",
+          "Refuted",
+          "NEI"
+        ],
+        "macro_f1": 0.18013344618816043,
+        "accuracy": 0.1883974727168294
+      },
+      "ru": {
+        "n": 465,
+        "labels": [
+          "Supported",
+          "Refuted"
+        ],
+        "macro_f1": 0.5341074020319303,
+        "accuracy": 0.632258064516129
+      },
+      "uk": {
+        "n": 704,
+        "labels": [
+          "Supported",
+          "Refuted"
+        ],
+        "macro_f1": 0.94740345272126,
+        "accuracy": 0.9431818181818182
+      },
+      "zh": {
+        "n": 305,
+        "labels": [
+          "Supported",
+          "Refuted",
+          "NEI"
+        ],
+        "macro_f1": 0.46446476101909373,
+        "accuracy": 0.580327868852459
+      }
+    }
+  },
+  "length_matched_sizes": {
+    "uk": {
+      "claims": 116,
+      "of_supported_refuted": 704
+    },
+    "ru": {
+      "claims": 128,
+      "of_supported_refuted": 465
+    }
+  },
+  "cleaned_masked_own_language": {
+    "evidence": {
+      "macro_f1": 0.6747753997330389,
+      "macro_f1_ci95": [
+        0.6547291908568318,
+        0.6931648833833776
+      ],
+      "per_language": {
+        "en": {
+          "n": 1741,
+          "labels": [
+            "Supported",
+            "Refuted",
+            "NEI"
+          ],
+          "macro_f1": 0.6248958341774539,
+          "accuracy": 0.7736932797242964
+        },
+        "ru": {
+          "n": 465,
+          "labels": [
+            "Supported",
+            "Refuted"
+          ],
+          "macro_f1": 0.975326970661011,
+          "accuracy": 0.9849462365591398
+        },
+        "uk": {
+          "n": 704,
+          "labels": [
+            "Supported",
+            "Refuted"
+          ],
+          "macro_f1": 0.988670002233214,
+          "accuracy": 0.9815340909090909
+        },
+        "zh": {
+          "n": 305,
+          "labels": [
+            "Supported",
+            "Refuted",
+            "NEI"
+          ],
+          "macro_f1": 0.7039157182608237,
+          "accuracy": 0.7901639344262295
+        }
+      },
+      "length_matched_uk": {
+        "macro_f1": 0.9869545659019343,
+        "macro_f1_ci95": [
+          0.6436708434609468,
+          0.6666666666666666
+        ],
+        "n": 116
+      },
+      "length_matched_ru": {
+        "macro_f1": 0.952957239496059,
+        "macro_f1_ci95": [
+          0.6110675196768669,
+          0.65625
+        ],
+        "n": 128
+      }
+    },
+    "claim+evidence": {
+      "macro_f1": 0.6804175301785526,
+      "macro_f1_ci95": [
+        0.6585907057799284,
+        0.7009956552987457
+      ],
+      "per_language": {
+        "en": {
+          "n": 1741,
+          "labels": [
+            "Supported",
+            "Refuted",
+            "NEI"
+          ],
+          "macro_f1": 0.6302361831468176,
+          "accuracy": 0.7817346352670879
+        },
+        "ru": {
+          "n": 465,
+          "labels": [
+            "Supported",
+            "Refuted"
+          ],
+          "macro_f1": 0.9661238851157843,
+          "accuracy": 0.9827956989247312
+        },
+        "uk": {
+          "n": 704,
+          "labels": [
+            "Supported",
+            "Refuted"
+          ],
+          "macro_f1": 0.9925197000266475,
+          "accuracy": 0.9857954545454546
+        },
+        "zh": {
+          "n": 305,
+          "labels": [
+            "Supported",
+            "Refuted",
+            "NEI"
+          ],
+          "macro_f1": 0.7220458483362063,
+          "accuracy": 0.8131147540983606
+        }
+      },
+      "length_matched_uk": {
+        "macro_f1": 0.9912280701754386,
+        "macro_f1_ci95": [
+          0.6516516516516516,
+          0.6666666666666666
+        ],
+        "n": 116
+      },
+      "length_matched_ru": {
+        "macro_f1": 0.9412236338966325,
+        "macro_f1_ci95": [
+          0.5985111662531017,
+          0.6510177883733724
+        ],
+        "n": 128
+      }
+    }
+  },
+  "cleaned_masked_all_languages": {
+    "evidence": {
+      "macro_f1": 0.6826475036786208,
+      "macro_f1_ci95": [
+        0.661512374617063,
+        0.7011860451343089
+      ],
+      "per_language": {
+        "en": {
+          "n": 1741,
+          "labels": [
+            "Supported",
+            "Refuted",
+            "NEI"
+          ],
+          "macro_f1": 0.6360297764567014,
+          "accuracy": 0.784606547960942
+        },
+        "ru": {
+          "n": 465,
+          "labels": [
+            "Supported",
+            "Refuted"
+          ],
+          "macro_f1": 0.9759527123807219,
+          "accuracy": 0.9870967741935484
+        },
+        "uk": {
+          "n": 704,
+          "labels": [
+            "Supported",
+            "Refuted"
+          ],
+          "macro_f1": 0.9887468592140459,
+          "accuracy": 0.9786931818181818
+        },
+        "zh": {
+          "n": 305,
+          "labels": [
+            "Supported",
+            "Refuted",
+            "NEI"
+          ],
+          "macro_f1": 0.7148884793991982,
+          "accuracy": 0.8098360655737705
+        }
+      },
+      "length_matched_uk": {
+        "macro_f1": 0.9912280701754386,
+        "macro_f1_ci95": [
+          0.6516516516516516,
+          0.6666666666666666
+        ],
+        "n": 116
+      },
+      "length_matched_ru": {
+        "macro_f1": 0.9569475240206948,
+        "macro_f1_ci95": [
+          0.6139555331293103,
+          0.6589867459432677
+        ],
+        "n": 128
+      }
+    },
+    "claim+evidence": {
+      "macro_f1": 0.6796075084942671,
+      "macro_f1_ci95": [
+        0.658422928818556,
+        0.700511190193727
+      ],
+      "per_language": {
+        "en": {
+          "n": 1741,
+          "labels": [
+            "Supported",
+            "Refuted",
+            "NEI"
+          ],
+          "macro_f1": 0.6316647123130793,
+          "accuracy": 0.7834577828834004
+        },
+        "ru": {
+          "n": 465,
+          "labels": [
+            "Supported",
+            "Refuted"
+          ],
+          "macro_f1": 0.9661238851157843,
+          "accuracy": 0.9827956989247312
+        },
+        "uk": {
+          "n": 704,
+          "labels": [
+            "Supported",
+            "Refuted"
+          ],
+          "macro_f1": 0.9898037179996999,
+          "accuracy": 0.9815340909090909
+        },
+        "zh": {
+          "n": 305,
+          "labels": [
+            "Supported",
+            "Refuted",
+            "NEI"
+          ],
+          "macro_f1": 0.714058051035543,
+          "accuracy": 0.8032786885245902
+        }
+      },
+      "length_matched_uk": {
+        "macro_f1": 0.9867256637168141,
+        "macro_f1_ci95": [
+          0.6470588235294118,
+          0.6666666666666666
+        ],
+        "n": 116
+      },
+      "length_matched_ru": {
+        "macro_f1": 0.9412236338966325,
+        "macro_f1_ci95": [
+          0.5985111662531017,
+          0.6510177883733724
+        ],
+        "n": 128
+      }
+    }
+  },
+  "length_probe_matched_check": {
+    "uk": 0.6971867007672634,
+    "ru": 0.4807692307692308
+  },
+  "verdict_cue_patterns": {
+    "en": "\\b(?:false|misleading|fake|no evidence|debunk|fact.check)",
+    "uk": "(?:фейк|неправд|не відповідає|спростов|маніпуляц)",
+    "ru": "(?:фейк|неправд|ложн|не соответству|опроверг|манипуляц)",
+    "zh": "(?:假|不实|谣言|误导|错误)"
+  }
+}

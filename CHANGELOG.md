@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-16)
 
-- Controls for the genre explanation (`controls.py`, `civintel ru22fact-controls`, `notebooks/kaggle_controls_cpu.ipynb`): length-only probe per language, length-matched Ukrainian and Russian test sets, and verdict-word deletion in all four languages for every evidence text.
+- Controls for the genre explanation (`controls.py`, `civintel ru22fact-controls`, `notebooks/kaggle_controls_cpu.ipynb`): length-only probe per language, length-matched Ukrainian and Russian test sets, and verdict-word deletion in all four languages for every evidence text. Results in `results/ru22fact-controls/`: length alone reaches 0.947 on Ukrainian, but on length-matched test sets the models keep 0.94-0.99, and all-language masking changes nothing. Paper: new paragraph and Table 4, abstract and limitations updated.
 
 ## 0.5.0 (2026-11-19)
 

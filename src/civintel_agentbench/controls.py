@@ -21,6 +21,15 @@ from .verification import (INPUTS, VERDICT_CUES, bootstrap_ci, clean_evidence, m
 LANGS = ("en", "uk", "ru", "zh")
 
 
+def bootstrap_ci_labels(y_true, y_pred, labels, n: int = 1000, seed: int = 0) -> list:
+    """95% percentile interval of macro-F1 over the given labels (claims resampled with replacement)."""
+    rng = np.random.default_rng(seed)
+    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+    scores = [macro_f1(y_true[i], y_pred[i], labels=labels)
+              for i in (rng.integers(0, len(y_true), len(y_true)) for _ in range(n))]
+    return [float(np.percentile(scores, 2.5)), float(np.percentile(scores, 97.5))]
+
+
 def mask_all_languages(text: str) -> str:
     for lang in LANGS:
         text = mask_verdict_words(text, lang)
@@ -98,7 +107,7 @@ def run_controls(data: pd.DataFrame, seed: int = 0, bootstrap: int = 1000) -> di
                 if len(ix):
                     res["length_matched_" + lang] = {
                         "macro_f1": macro_f1(test.loc[ix, "label"], pred[ix], labels=labels_sr),
-                        "macro_f1_ci95": bootstrap_ci(test.loc[ix, "label"], pred[ix], n=bootstrap, seed=seed),
+                        "macro_f1_ci95": bootstrap_ci_labels(test.loc[ix, "label"], pred[ix], labels_sr, bootstrap, seed),
                         "n": int(len(ix))}
             out[name][key] = res
 

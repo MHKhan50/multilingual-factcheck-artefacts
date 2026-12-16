@@ -34,3 +34,10 @@ def test_run_controls_end_to_end():
     r = run_controls(synthetic(), bootstrap=50)
     assert 0 <= r["length_probe"]["macro_f1"] <= 1
     assert "length_matched_uk" in r["cleaned_masked_all_languages"]["evidence"]
+
+
+def test_matched_interval_contains_point_estimate():
+    r = run_controls(synthetic(), bootstrap=200)
+    m = r["cleaned_masked_all_languages"]["evidence"]["length_matched_uk"]
+    lo, hi = m["macro_f1_ci95"]
+    assert lo - 1e-9 <= m["macro_f1"] <= hi + 1e-9

@@ -39,8 +39,10 @@ greeting in 95\% of Supported but 12\% of Refuted Russian evidence, and Ukrainia
 characters for Supported but 2,830 for Refuted claims. Removing the marks and then deleting every verdict word
 (\textit{false}, \textit{fake}, \ldots) leaves the scores unchanged: 0.989 on Ukrainian for character n-grams and
 1.000 for fine-tuned XLM-R, whose overall score is 0.683. XLM-R and multilingual-E5 reach 0.997--1.000 on
-Ukrainian and Russian with or without the marks. The label is carried by what kind of text the evidence is, a full
-debunking article or a short news lead, so near-perfect scores measure recognising the genre, not verifying the
+Ukrainian and Russian with or without the marks. Evidence length alone reaches 0.947 on Ukrainian, yet on test
+sets matched for length the models still score 0.94--0.99, and deleting the verdict words of all four languages
+changes nothing. The label is carried by what kind of text the evidence is, a full debunking article or a short news
+lead, not by length or verdict words alone, so near-perfect scores measure recognising the genre, not verifying the
 claim. We release code that rebuilds every number from the pinned data and propose format-only, artefact-removed
 and verdict-masked baselines for evaluations on LLM-built evidence.
 \end{abstract}
@@ -207,7 +209,40 @@ multilingual-E5 base & raw & 0.701 $\pm$ 0.008 & 0.652 & 0.999 & 0.999 & 0.709 \
 only one to two points above the character n-gram model (Table~\ref{tab:neural}). Artefact removal changes neither
 score by more than the seed spread, and both encoders stay at 0.997--1.000 on Ukrainian and Russian. Larger models
 therefore do not reduce the dependence on what kind of text the evidence is; they recognise it at least as well.
-English and Chinese, where Supported and Refuted evidence look more alike, stay at 0.63--0.71 for every model. Figure~\ref{fig:heat} collects the per-language scores of every input and model.
+English and Chinese, where Supported and Refuted evidence look more alike, stay at 0.63--0.71 for every model.
+
+\paragraph{Length explains Ukrainian, but not the scores.} Three controls test the genre explanation (Table~\ref{tab:controls};
+\code{results/ru22fact-controls}). First, a logistic regression on the log length of the artefact-removed evidence,
+fitted separately for each language, reaches 0.947 macro-F1 on Ukrainian, almost the score of the full evidence model,
+but only 0.534 on Russian, 0.464 on Chinese and 0.180 on English. Second, we built length-matched test sets: Supported
+and Refuted test claims of one language were binned by evidence length (deciles) and subsampled to equal numbers in
+each bin, leaving 116 of 704 Ukrainian and 128 of 465 Russian claims. On these subsets the length probe falls to 0.697
+(Ukrainian, where matching within deciles leaves some residual length signal) and 0.481 (Russian, chance), while the
+character n-gram models trained as before keep 0.987--0.991 on Ukrainian and 0.941--0.957 on Russian. Third, deleting
+the verdict words of all four languages from every evidence text, not only those of the claim's language, changed the
+overall score by less than 0.01 (0.683 for evidence, 0.680 for claim and evidence) and left Ukrainian at 0.989--0.990.
+Length is therefore a sufficient cue in Ukrainian but not a necessary one: with length equalised and verdict words
+removed, the evidence still differs by label in other ways, consistent with the two genres of text.
+
+\begin{table}[t]
+\centering\small
+\caption{Controls for the genre explanation, test split, macro-F1, character n-gram models on artefact-removed
+evidence. Length-matched: Supported and Refuted claims of one language subsampled to equal numbers per length decile
+(Ukrainian $n=116$, Russian $n=128$).}
+\label{tab:controls}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccccccc}
+\toprule
+Input & Verdict words deleted & Overall & en & uk & ru & zh & uk, matched & ru, matched \\
+\midrule
+Length only & -- & 0.388 & 0.180 & 0.947 & 0.534 & 0.464 & 0.697 & 0.481 \\
+Evidence & claim's language & 0.675 & 0.625 & 0.989 & 0.975 & 0.704 & 0.987 & 0.953 \\
+Evidence & all four languages & 0.683 & 0.636 & 0.989 & 0.976 & 0.715 & 0.991 & 0.957 \\
+Claim and evidence & claim's language & 0.680 & 0.630 & 0.993 & 0.966 & 0.722 & 0.991 & 0.941 \\
+Claim and evidence & all four languages & 0.680 & 0.632 & 0.990 & 0.966 & 0.714 & 0.987 & 0.941 \\
+\bottomrule
+\end{tabular}
+\end{table} Figure~\ref{fig:heat} collects the per-language scores of every input and model.
 
 \begin{figure}[t]
   \centering
@@ -246,8 +281,9 @@ would fail exactly where it is needed: on new claims for which no fact-check exi
 Besides the lexical models we test two base-size encoders; larger models and LLM agents that retrieve their own
 evidence may use the cues to a different degree, which we have not measured. The artefact removal targets the marks we found and cannot remove all format or
 verdict signal. The verdict-word lists are short and hand-made; masking them removes the listed words but not every way of stating
-a verdict, so it bounds rather than removes the verdict signal. We did not equalise evidence length or genre, which
-is what remains. We rely on the released labels and do not re-verify any claim. Ukrainian and Russian have no NEI claims, so
+a verdict, so it bounds rather than removes the verdict signal. Length matching within deciles leaves some residual
+length signal in Ukrainian, and the matched subsets are small (116 and 128 claims). We matched length but not genre,
+which we cannot label directly; the genre explanation rests on the controls, not on a direct test. We rely on the released labels and do not re-verify any claim. Ukrainian and Russian have no NEI claims, so
 their scores are not comparable with English and Chinese. Lexical results come from one fit; their bootstrap intervals cover sampling of test claims, not training
 variation. The encoder results use three seeds, which bounds training variation but gives no test-sampling interval.
 
