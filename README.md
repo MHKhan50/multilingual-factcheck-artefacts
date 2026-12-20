@@ -148,3 +148,9 @@ In *Proceedings of LREC-COLING 2024*, pages 14215-14226. <https://aclanthology.o
 ## Licence
 
 Code: MIT © 2026 Muzammal Hussain. Data: see the RU22Fact repository.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
