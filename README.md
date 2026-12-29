@@ -125,6 +125,14 @@ docs/                      METHODOLOGY.md, DATA_SOURCES.md, ETHICS.md
 tests/
 ```
 
+## Limitations
+
+- Besides the lexical models, two base-size encoders were tested; larger models and LLM agents that retrieve their own evidence may use the cues to a different degree.
+- Artefact removal targets the marks that were found and cannot remove all format or verdict signal; the short, hand-made verdict-word lists bound rather than remove the verdict signal.
+- Length matching within deciles leaves some residual length signal in Ukrainian, and the matched subsets are small (116 and 128 claims). Genre was not matched, so the genre explanation rests on the controls, not on a direct test.
+- The released labels are used as they are; no claim was re-verified. Ukrainian and Russian have no NEI claims, so their scores are not comparable with English and Chinese.
+- Lexical results come from one fit (bootstrap intervals cover test-claim sampling, not training variation); encoder results use three seeds.
+
 ## Citation
 
 ```bibtex
